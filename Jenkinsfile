@@ -2,7 +2,7 @@ pipeline {
     agent any
     
     environment {
-        IMAGE_NAME = 'karinaayuu11/MakeltHappen'
+        IMAGE_NAME = 'karinaayuu11/makeithappen'
         REGISTRY = 'index.docker.io/v1'
         REGISTRY_CREDENTIALS = 'your-registry-credentials-id'
     }
