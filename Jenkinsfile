@@ -1,12 +1,12 @@
 pipeline {
     agent any
-    
+
     environment {
         IMAGE_NAME = 'karinaayuu11/makeithappen'
-        REGISTRY = 'index.docker.io/v1'
-        REGISTRY_CREDENTIALS = 'your-registry-credentials-id'
+        REGISTRY = 'https://index.docker.io/v1/'
+        REGISTRY_CREDENTIALS = 'dockerhub-credentials'
     }
-    
+
     stages {
         stage('Checkout') {
             steps {
@@ -17,19 +17,26 @@ pipeline {
         stage('Build Docker Image') {
             steps {
                 script {
-                    dockerImage = docker.build("$IMAGE_NAME")
+                    dockerImage = docker.build("${IMAGE_NAME}:${env.BUILD_NUMBER}")
                 }
             }
         }
-        
+
         stage('Push Docker Image') {
             steps {
                 script {
-                    docker.withRegistry("https://$REGISTRY", "$REGISTRY_CREDENTIALS") {
+                    docker.withRegistry("${REGISTRY}", "${REGISTRY_CREDENTIALS}") {
                         dockerImage.push()
+                        dockerImage.push('latest')
                     }
                 }
             }
+        }
+    }
+
+    post {
+        always {
+            echo 'Pipeline finished!'
         }
     }
 }
